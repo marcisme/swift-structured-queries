@@ -717,7 +717,7 @@ extension SnapshotTests {
         }
 
         nonisolated func __macro_local_11currentDatefMu0_() throws -> Date {
-          currentDate()
+          try currentDate()
         }
 
         nonisolated struct __macro_local_11currentDatefMu_: StructuredQueriesSQLiteCore.ScalarDatabaseFunction {
@@ -782,7 +782,7 @@ extension SnapshotTests {
         }
 
         nonisolated func __macro_local_11currentDatefMu0_() throws -> Date {
-          currentDate()
+          try currentDate()
         }
 
         nonisolated struct __macro_local_11currentDatefMu_: StructuredQueriesSQLiteCore.ScalarDatabaseFunction {
@@ -1336,7 +1336,7 @@ extension SnapshotTests {
         }
 
         public nonisolated func __macro_local_4voidfMu0_() throws -> Swift.Void {
-          void()
+          try void()
         }
 
         public nonisolated struct __macro_local_4voidfMu_: StructuredQueriesSQLiteCore.ScalarDatabaseFunction {
@@ -2305,7 +2305,7 @@ extension SnapshotTests {
           }
 
           nonisolated func __macro_local_16validatePositivefMu0_(_ arg0: some Sequence<Int>) throws -> Swift.Void {
-            validatePositive(arg0)
+            try validatePositive(arg0)
           }
 
           nonisolated struct __macro_local_16validatePositivefMu_: StructuredQueriesSQLiteCore.AggregateDatabaseFunction {

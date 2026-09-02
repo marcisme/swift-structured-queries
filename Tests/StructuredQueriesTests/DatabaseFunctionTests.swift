@@ -121,6 +121,30 @@ extension SnapshotTests {
       }
     }
 
+    @DatabaseFunction
+    static func staticThrowing() throws -> String {
+      struct Failure: LocalizedError {
+        var errorDescription: String? {
+          "Oops!"
+        }
+      }
+      throw Failure()
+    }
+    @Test func customStaticThrowing() {
+      Self.$staticThrowing.install(database.handle)
+      assertQuery(
+        Select(Self.$staticThrowing())
+      ) {
+        """
+        SELECT "staticThrowing"()
+        """
+      } results: {
+        """
+        Oops!
+        """
+      }
+    }
+
     @DatabaseFunction(isDeterministic: true)
     func `default`() -> Int {
       42
