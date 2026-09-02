@@ -11,16 +11,28 @@ public import StructuredQueriesCore
 ///     _e.g._ `RemindersList` becomes `"remindersLists"`.
 ///   - schemaName: The table's schema name.
 #if CasePaths
-  @attached(
-    extension,
-    conformances: Table,
-    PartialSelectStatement,
-    PrimaryKeyedTable,
-    CasePathable,
-    CasePathIterable,
-    names: named(init(_:)),
-    named(init(decoder:))
-  )
+  #if canImport(CasePaths2)
+    @attached(
+      extension,
+      conformances: Table,
+      PartialSelectStatement,
+      PrimaryKeyedTable,
+      CasePathable,
+      names: named(init(_:)),
+      named(init(decoder:))
+    )
+  #else
+    @attached(
+      extension,
+      conformances: Table,
+      PartialSelectStatement,
+      PrimaryKeyedTable,
+      CasePathable,
+      CasePathIterable,
+      names: named(init(_:)),
+      named(init(decoder:))
+    )
+  #endif
   @attached(
     member,
     conformances: Table,
@@ -124,17 +136,30 @@ public import StructuredQueriesCore
 /// - Parameter name: The selection's name, _i.e._ for a common table expression. Defaults to a
 ///   lower-camel-case pluralization of the type, _e.g._ `RemindersList` becomes `"remindersLists"`.
 #if CasePaths
-  @attached(
-    extension,
-    conformances: _Selection,
-    Table,
-    PartialSelectStatement,
-    PrimaryKeyedTable,
-    CasePathable,
-    CasePathIterable,
-    names: named(init(_:)),
-    named(init(decoder:))
-  )
+  #if canImport(CasePaths2)
+    @attached(
+      extension,
+      conformances: _Selection,
+      Table,
+      PartialSelectStatement,
+      PrimaryKeyedTable,
+      CasePathable,
+      names: named(init(_:)),
+      named(init(decoder:))
+    )
+  #else
+    @attached(
+      extension,
+      conformances: _Selection,
+      Table,
+      PartialSelectStatement,
+      PrimaryKeyedTable,
+      CasePathable,
+      CasePathIterable,
+      names: named(init(_:)),
+      named(init(decoder:))
+    )
+  #endif
   @attached(
     member,
     conformances: _Selection,
